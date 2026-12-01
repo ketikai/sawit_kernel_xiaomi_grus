@@ -434,52 +434,15 @@ build_variant() {
     local variant="$1"
     local zip_name final_configs
 
-    case "$variant" in
-        nonroot)
-            zip_name="Sawit-Kernel-${KERNEL_VERSION}-SDM710-NonRoot.zip"
-            final_configs="$BASE_CONFIG $XIAOMI_CONFIGS nonroot.config"
-            VARIANT_SUFFIX="-sawit"
-            echo ""
-            echo "============================================"
-            echo "[*] Variant: Non-Root (Stable/Clean)"
-            echo "============================================"
-            ;;
-        ksun)
-            zip_name="Sawit-Kernel-${KERNEL_VERSION}-SDM710-KSUNext.zip"
-            final_configs="$BASE_CONFIG $XIAOMI_CONFIGS ksu_next_nosusfs.config"
-            VARIANT_SUFFIX="-sawit-ksun"
-            echo ""
-            echo "============================================"
-            echo "[*] Variant: KernelSU-Next"
-            echo "============================================"
-            ;;
-        ksun_susfs|ksu)
-            zip_name="Sawit-Kernel-${KERNEL_VERSION}-SDM710-KSUNext-susfs.zip"
-            final_configs="$BASE_CONFIG $XIAOMI_CONFIGS ksu_next.config"
-            VARIANT_SUFFIX="-sawit-ksun-susfs"
-            echo ""
-            echo "============================================"
-            echo "[*] Variant: KernelSU-Next + SUSFS"
-            echo "============================================"
-            ;;
-        *)
-            echo "[!] Unknown variant: $variant"
-            echo "Usage: $0 [--clang] {nonroot|ksun|ksun_susfs|all}"
-            return 1
-            ;;
-    esac
+    zip_name="Sawit-Kernel-${KERNEL_VERSION}-SDM710.zip"
+    final_configs="$BASE_CONFIG $XIAOMI_CONFIGS"
+    VARIANT_SUFFIX="-${variant:-sawit}"
 
     # Append extreme_clang.config when using Clang toolchain
     if [ -n "$CLANG_OPT" ]; then
         generate_extreme_config
         final_configs="$final_configs extreme_clang.config"
         VARIANT_SUFFIX="${VARIANT_SUFFIX}-lto"
-
-        # Keep debugfs on for the nonroot display boot test.
-        if [ "$variant" = "nonroot" ]; then
-            final_configs="$final_configs nonroot_debugfs.config"
-            echo "[*] Override:  DEBUG_FS enabled for nonroot test"
-        fi
     fi
 
     # Build dynamic EXTRAVERSION: e.g. -sawit-ksun-susfs-lto
@@ -556,30 +519,5 @@ for arg in "$@"; do
         *) VARIANT="$arg" ;;
     esac
 done
-VARIANT="${VARIANT:-ksun_susfs}"
 
-if [ "$VARIANT" = "all" ]; then
-    echo "========================================================"
-    echo "[*] Building ALL variants: nonroot, ksun, ksun_susfs"
-    echo "========================================================"
-    FAILED=()
-    for v in nonroot ksun ksun_susfs; do
-        if build_variant "$v"; then
-            echo "[✓] $v succeeded"
-        else
-            echo "[✗] $v failed"
-            FAILED+=("$v")
-        fi
-    done
-    echo ""
-    echo "========================================================"
-    if [ ${#FAILED[@]} -eq 0 ]; then
-        echo "[*] All 3 variants built successfully!"
-        ls -lh "${KERNEL_DIR}"/Sawit-Kernel-SDM710-*.zip
-    else
-        echo "[!] Failed variants: ${FAILED[*]}"
-        exit 1
-    fi
-else
-    build_variant "$VARIANT"
-fi
+build_variant "$VARIANT"
