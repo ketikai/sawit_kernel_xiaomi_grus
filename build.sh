@@ -511,7 +511,7 @@ build_variant() {
             "${OUT_DIR}/arch/arm64/boot/dts/qcom/sdm710.dtb" > "${ANYKERNEL_DIR}/dtb"
         cd "${ANYKERNEL_DIR}"
         rm -f AnyKernel3-*.zip
-        
+
         if command -v 7z >/dev/null 2>&1; then
             echo "[*] Packaging with 7-Zip (Extreme zip compression)..."
             # -mx=9: Ultra compression
@@ -523,7 +523,7 @@ build_variant() {
             echo "[*] 7-Zip not found. Falling back to zip..."
             zip -q -r9 "${zip_name}" * -x .git README.md *placeholder
         fi
-        
+
         mv "${zip_name}" "${KERNEL_DIR}/"
         cd "${KERNEL_DIR}"
         echo "[*] Done! → ${KERNEL_DIR}/${zip_name}"
