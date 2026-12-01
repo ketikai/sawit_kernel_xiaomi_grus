@@ -1,14 +1,6 @@
-name: Build Sawit Kernel
+name: Build Kernel
 
 on:
-  push:
-    branches: [ main, master ]
-    paths-ignore:
-      - '**.md'
-      - 'LICENSE'
-      - '.gitignore'
-  pull_request:
-    branches: [ main, master ]
   workflow_dispatch:
     inputs:
       variant:
@@ -71,39 +63,3 @@ jobs:
           path: Sawit-Kernel-*.zip
           if-no-files-found: error
           archive: false
-
-  release:
-    name: Create Release
-    needs: build
-    runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-    permissions:
-      contents: write
-
-    steps:
-      - name: Download all artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: artifacts/
-          merge-multiple: true
-
-      - name: List artifacts
-        run: ls -lhR artifacts/
-
-      - name: Generate release tag
-        id: tag
-        run: |
-          TAG="v$(date +'%Y%m%d-%H%M')"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "Generated tag: $TAG"
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.tag.outputs.tag }}
-          name: "[${{ github.event.inputs.variant }}] ${{ steps.tag.outputs.tag }}"
-          body: |
-            Built from commit: ${{ github.sha }}
-          files: artifacts/*.zip
-          draft: false
-          prerelease: false
