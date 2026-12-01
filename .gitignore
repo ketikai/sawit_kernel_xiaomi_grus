@@ -143,3 +143,6 @@ AnyKernel3/Image*
 AnyKernel3/zImage*
 AnyKernel3/dtb*
 AnyKernel3/modules/system/lib/modules/*.ko
+
+# skip .github directory
+!.github/
