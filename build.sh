@@ -432,10 +432,7 @@ setup_clang_toolchain() {
 # ── Build a single variant ──────────────────────────────────────────
 build_variant() {
     local variant="$1"
-    local zip_name final_configs
-
-    zip_name="Sawit-Kernel-${KERNEL_VERSION}-SDM710.zip"
-    final_configs="$BASE_CONFIG $XIAOMI_CONFIGS"
+    local final_configs="$BASE_CONFIG $XIAOMI_CONFIGS"
     VARIANT_SUFFIX="-${variant:-sawit}"
 
     # Append extreme_clang.config when using Clang toolchain
@@ -448,6 +445,7 @@ build_variant() {
     # Build dynamic EXTRAVERSION: e.g. -sawit-ksun-susfs-lto
     # Use a local copy so successive variant builds don't accumulate flags
     local EXTRA="${VARIANT_SUFFIX}"
+    local zip_name="Sawit-Kernel-${KERNEL_VERSION}${EXTRA}.zip"
     local -a BUILD_FLAGS=("${MAKE_FLAGS[@]}" "EXTRAVERSION=${EXTRA}")
     local build_jobs
     build_jobs="$(get_build_jobs)"

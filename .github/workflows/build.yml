@@ -6,8 +6,13 @@ on:
       variant:
         description: 'Build variant'
         type: string
+        required: false
+        default: ''
+      lto:
+        description: 'Enable LTO'
+        type: boolean
         required: true
-        default: 'sawit'
+        default: true
 
 jobs:
   build:
@@ -41,6 +46,7 @@ jobs:
             build-essential \
             bc \
             bison \
+            curl \
             flex \
             libssl-dev \
             libelf-dev \
@@ -53,8 +59,12 @@ jobs:
 
       - name: Build variant - ${{ github.event.inputs.variant }}
         run: |
+          if [[ ${{ github.ref }} =~ .*_xxksu.* ]]; then
+            curl -LSs https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/setup.sh | bash -s master
+          fi
           chmod +x *.sh
-          bash build.sh ${{ github.event.inputs.variant }}
+          LTO=$(${{ github.event.inputs.lto }} && echo "--clang" || echo "")
+          bash build.sh ${{ github.event.inputs.variant }} $LTO
 
       - name: Upload kernel zip
         uses: actions/upload-artifact@v4
