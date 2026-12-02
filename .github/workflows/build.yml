@@ -61,7 +61,7 @@ jobs:
         if: fromJson(${{ github.event.inputs.lto }}) == true
         run: |
           pushd "$HOME"
-            URL="https://mirrors.edge.kernel.org/pub/tools/llvm/files/llvm-22.1.8-x86_64.tar.xz"
+            URL="https://mirrors.edge.kernel.org/pub/tools/llvm/files/llvm-23.1.7-x86_64.tar.xz"
             DIR="$HOME/toolchains"
             mkdir -p "$DIR"
             wget -nv -O - "$URL" | tar -xJvf - -C "$DIR"
