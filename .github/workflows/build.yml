@@ -18,8 +18,6 @@ jobs:
   build:
     name: Build Kernel
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
 
     steps:
       - name: Maximize build space
@@ -47,6 +45,7 @@ jobs:
             bc \
             bison \
             curl \
+            wget \
             flex \
             libssl-dev \
             libelf-dev \
@@ -57,11 +56,30 @@ jobs:
             zip \
             python3
 
+      - name: Install Clang/LLVM
+        if: fromJson(${{ github.event.inputs.lto }}) == true
+        run: |
+          pushd "$HOME"
+            URL="https://github.com/ketikai/android_kernel_xiaomi_sdm710/releases/download/prebuilt/clang-r596125.tar.xz"
+            DIR="$HOME/toolchains/LLVM-22.1.0-Linux-X64"
+            wget -nv -O - "$URL" | tar -xJvf - -C "$DIR"
+          popd
+
       - name: Build variant - ${{ github.event.inputs.variant }}
         run: |
-          if [[ ${{ github.ref }} =~ .*_xxksu.* ]]; then
-            curl -LSs https://raw.githubusercontent.com/backslashxx/KernelSU/master/kernel/setup.sh | bash -s master
+          if [[ ${{ github.ref }} =~ .*_bakasu.* ]]; then
+            curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
+            cat >> "arch/arm64/configs/xiaomi/sdm710-common.config" << EOF
+            # BakaSU
+            CONFIG_KSU=y
+            CONFIG_KSU_MANUAL_HOOK=y
+            CONFIG_KSU_MANUAL_HOOK_AUTO_INPUT_HOOK=y
+            CONFIG_KSU_MANUAL_HOOK_AUTO_SETUID_HOOK=y
+            CONFIG_KSU_MANUAL_HOOK_AUTO_INITRC_HOOK=y
+            CONFIG_KALLSYMS_ALL=y
+            EOF
           fi
+
           chmod +x *.sh
           LTO=$(${{ github.event.inputs.lto }} && echo "--clang" || echo "")
           bash build.sh ${{ github.event.inputs.variant }} $LTO
