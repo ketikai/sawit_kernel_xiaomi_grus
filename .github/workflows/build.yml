@@ -24,7 +24,8 @@ jobs:
         uses: easimon/maximize-build-space@master
         with:
           root-reserve-mb: 8192
-          swap-size-mb: 4096
+          temp-reserve-mb: 4096
+          swap-size-mb: 16384
           remove-dotnet: true
           remove-android: true
           remove-haskell: true
