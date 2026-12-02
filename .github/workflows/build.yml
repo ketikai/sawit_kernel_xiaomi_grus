@@ -23,7 +23,7 @@ jobs:
       - name: Maximize build space
         uses: easimon/maximize-build-space@master
         with:
-          root-reserve-mb: 8192
+          root-reserve-mb: 16384
           temp-reserve-mb: 4096
           swap-size-mb: 16384
           remove-dotnet: true
