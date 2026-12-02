@@ -62,6 +62,7 @@ jobs:
           pushd "$HOME"
             URL="https://github.com/ketikai/android_kernel_xiaomi_sdm710/releases/download/prebuilt/clang-r596125.tar.xz"
             DIR="$HOME/toolchains/LLVM-22.1.0-Linux-X64"
+            mkdir -p "$DIR"
             wget -nv -O - "$URL" | tar -xJvf - -C "$DIR"
           popd
 
