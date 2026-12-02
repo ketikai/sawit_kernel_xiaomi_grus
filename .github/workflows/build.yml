@@ -23,8 +23,8 @@ jobs:
       - name: Maximize build space
         uses: easimon/maximize-build-space@master
         with:
-          root-reserve-mb: 16384
-          temp-reserve-mb: 4096
+          root-reserve-mb: 8192
+          temp-reserve-mb: 8192
           swap-size-mb: 16384
           remove-dotnet: true
           remove-android: true
@@ -60,11 +60,12 @@ jobs:
       - name: Install Clang/LLVM
         if: fromJson(${{ github.event.inputs.lto }}) == true
         run: |
-          pushd "$HOME"
+          DIR="toolchains"
+          mkdir -p "$DIR"
+          pushd "$DIR"
             URL="https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.0/LLVM-22.1.0-Linux-ARM64.tar.xz"
-            DIR="$HOME/toolchains"
-            mkdir -p "$DIR"
             wget -nv -O - "$URL" | tar -xJvf - -C "$DIR"
+            sudo apt-get install -y --no-install-recommends llvm-22-linker-tools
           popd
 
       - name: Build variant - ${{ github.event.inputs.variant }}
