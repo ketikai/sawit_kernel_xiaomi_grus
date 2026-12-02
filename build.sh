@@ -360,8 +360,6 @@ setup_clang_toolchain() {
     OPT_FLAGS+=" -fmerge-all-constants"
     OPT_FLAGS+=" -ffinite-loops"
     OPT_FLAGS+=" -fstrict-enums"
-    OPT_FLAGS+=" -flto"
-    OPT_FLAGS+=" -fvisibility=hidden"
 
     # ── Polly loop optimizer ──
     OPT_FLAGS+=" -mllvm -polly"
@@ -407,7 +405,7 @@ setup_clang_toolchain() {
     # or assembly (.altinstructions, __ex_table, .pci_fixup) → instant panic.
 
     # ── Standalone LLVM 22 toolchain ──
-    local LLVM22_DIR="$HOME/toolchains/llvm-23.1.7-x86_64"
+    local LLVM22_DIR="$HOME/toolchains/LLVM-22.1.0-Linux-ARM64"
     if [ -d "$LLVM22_DIR" ]; then
         export PATH="$LLVM22_DIR/bin:$HOME/.local/bin:$PATH"
         # Fix libxml2.so.2 soname compat (Arch ships .so.16)
