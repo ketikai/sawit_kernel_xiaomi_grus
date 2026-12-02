@@ -62,7 +62,7 @@ jobs:
         run: |
           pushd "$HOME"
             URL="https://mirrors.edge.kernel.org/pub/tools/llvm/files/llvm-22.1.8-x86_64.tar.xz"
-            DIR="$HOME/toolchains/LLVM-22.1.0-Linux-X64"
+            DIR="$HOME/toolchains"
             mkdir -p "$DIR"
             wget -nv -O - "$URL" | tar -xJvf - -C "$DIR"
           popd
