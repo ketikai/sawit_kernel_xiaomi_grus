@@ -17,7 +17,7 @@ on:
 jobs:
   build:
     name: Build Kernel
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Maximize build space
@@ -59,12 +59,14 @@ jobs:
       - name: Install Clang/LLVM
         if: fromJson(${{ github.event.inputs.lto }}) == true
         run: |
-          DIR="$PWD/toolchains"
+          DIR="$PWD/.toolchains"
           mkdir -p "$DIR"
           pushd "$DIR"
-            URL="https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.0/LLVM-22.1.0-Linux-X64.tar.xz"
-            wget -nv -O - "$URL" | tar -xJvf - -C "$DIR"
-            sudo apt-get install -y --no-install-recommends llvm-22-linker-tools
+            wget https://apt.llvm.org/llvm.sh
+            chmod +x llvm.sh
+            sudo ./llvm.sh 22
+            # URL="https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.0/LLVM-22.1.0-Linux-X64.tar.xz"
+            # wget -nv -O - "$URL" | tar -xJvf - -C "$DIR"
           popd
 
       - name: Build variant - ${{ github.event.inputs.variant }}
@@ -82,5 +84,14 @@ jobs:
         with:
           name: Sawit-Kernel-${{ github.event.inputs.variant }}
           path: Sawit-Kernel-*.zip
+          if-no-files-found: error
+          archive: false
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log
+          path: build.log
           if-no-files-found: error
           archive: false

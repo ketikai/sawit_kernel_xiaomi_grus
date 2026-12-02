@@ -283,7 +283,6 @@ EOF
 # CONFIG_UID_SYS_STATS is not set
 # CONFIG_MEMORY_STATE_TIME is not set
 # CONFIG_XFRM_STATISTICS is not set
-# CONFIG_KALLSYMS_ALL is not set
 EOF
     fi
 
@@ -405,14 +404,14 @@ setup_clang_toolchain() {
     # or assembly (.altinstructions, __ex_table, .pci_fixup) → instant panic.
 
     # ── Standalone LLVM 22 toolchain ──
-    local LLVM22_DIR="$PWD/toolchains/LLVM-22.1.0-Linux-X64"
+    local LLVM22_DIR="/usr/lib/llvm-22"
     if [ -d "$LLVM22_DIR" ]; then
-        export PATH="$LLVM22_DIR/bin:$HOME/.local/bin:$PATH"
+        export PATH="$LLVM22_DIR/bin:$PATH"
         # Fix libxml2.so.2 soname compat (Arch ships .so.16)
         export LD_LIBRARY_PATH="$LLVM22_DIR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
     else
         # Fallback to system Clang + gold for LTO
-        export PATH="$HOME/.local/bin:$PATH"
+        echo "Fallback to system LLVM/Clang"
     fi
 
     MAKE_FLAGS=(
