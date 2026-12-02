@@ -62,7 +62,7 @@ jobs:
           DIR="$PWD/toolchains"
           mkdir -p "$DIR"
           pushd "$DIR"
-            URL="https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.0/LLVM-22.1.0-Linux-ARM64.tar.xz"
+            URL="https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.0/LLVM-22.1.0-Linux-X64.tar.xz"
             wget -nv -O - "$URL" | tar -xJvf - -C "$DIR"
             sudo apt-get install -y --no-install-recommends llvm-22-linker-tools
           popd

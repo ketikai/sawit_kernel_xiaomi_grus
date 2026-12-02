@@ -405,7 +405,7 @@ setup_clang_toolchain() {
     # or assembly (.altinstructions, __ex_table, .pci_fixup) → instant panic.
 
     # ── Standalone LLVM 22 toolchain ──
-    local LLVM22_DIR="$PWD/toolchains/LLVM-22.1.0-Linux-ARM64"
+    local LLVM22_DIR="$PWD/toolchains/LLVM-22.1.0-Linux-X64"
     if [ -d "$LLVM22_DIR" ]; then
         export PATH="$LLVM22_DIR/bin:$HOME/.local/bin:$PATH"
         # Fix libxml2.so.2 soname compat (Arch ships .so.16)
