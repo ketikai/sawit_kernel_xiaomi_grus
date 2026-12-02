@@ -360,6 +360,8 @@ setup_clang_toolchain() {
     OPT_FLAGS+=" -fmerge-all-constants"
     OPT_FLAGS+=" -ffinite-loops"
     OPT_FLAGS+=" -fstrict-enums"
+    OPT_FLAGS+=" -flto"
+    OPT_FLAGS+=" -fvisibility=hidden"
 
     # ── Polly loop optimizer ──
     OPT_FLAGS+=" -mllvm -polly"
